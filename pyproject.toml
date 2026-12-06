@@ -5,35 +5,59 @@ requires = [
 ]
 
 [project]
-authors = [
-    { email = "johannes.programming@gmail.com", name = "Johannes" },
-]
-classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "Natural Language :: English",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Typing :: Typed",
-]
-dependencies = []
+name = "superparsing"
+version = "0.4.0"
 description = "This project does superparsing."
+readme.content-type = "text/x-rst"
+readme.file = "README.rst"
 keywords = []
 license = "MIT"
 license-files = [
     "LICENSE.txt",
 ]
-name = "superparsing"
-readme = "README.rst"
+authors = [
+    { name = "Johannes", email = "johannes.programming@gmail.com" },
+]
 requires-python = ">=3.11"
-version = "0.3.1"
+classifiers = [
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
+dependencies = []
+urls.Download = "https://pypi.org/project/superparsing/#files"
+urls.Index = "https://pypi.org/project/superparsing/"
+urls.Source = "https://github.com/johannes-programming/superparsing/"
+urls.Website = "https://superparsing.johannes-programming.online/"
 
-[project.urls]
-Download = "https://pypi.org/project/superparsing/#files"
-Index = "https://pypi.org/project/superparsing/"
-Source = "https://github.com/johannes-programming/superparsing/"
-Website = "https://superparsing.johannes-programming.online/"
+[tool.ruff]
+line-length = 79
+lint.select = [
+    "ANN001",
+    "ANN002",
+    "ANN003",
+    "F",
+    "I",
+    "PLE0604",
+    "PLE0605",
+    "RUF022",
+    "RUF068",
+    "TC",
+    "UP035",
+]
+
+[tool.pyproject-fmt]
+indent = 4
+keep_full_version = true
+max_supported_python = "3.15"
 
 [tool.mypy]
 files = [
