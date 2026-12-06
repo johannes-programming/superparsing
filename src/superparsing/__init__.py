@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-__all__: list[str] = ["SuperParser"]
+__all__: list[str] = ["SuperParser", "SuperParserError"]
 
 import dataclasses
 import sys
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from collections import abc
 
 
-class SuperParsingError(Exception):
+class SuperParserError(Exception):
     pass
 
 
@@ -74,6 +74,10 @@ class SuperParser:
     help_flag: HelpFlag = HelpFlag()
     version: str = "unversioned"
     version_flag: VersionFlag = VersionFlag()
+
+    def add_sub(self: Self, /, **kwargs: Any) -> Sub:
+        self.subs = (*self.subs, Sub(**kwargs))
+        return self.subs[-1]
 
     def edit_help_flag(
         self: Self,
@@ -139,7 +143,7 @@ class SuperParser:
                 longopts,
             )
         except GetoptError:
-            raise SuperParsingError("Error in getopt!")
+            raise SuperParserError("Error in getopt!")
         for flag in (self.help_flag, self.version_flag):
             if not optionals:
                 break
@@ -149,7 +153,7 @@ class SuperParser:
                 print(flag.apply(self))
                 return []
         if not positionals:
-            raise SuperParsingError(f"Flag or {self.sub_name} required!")
+            raise SuperParserError(f"Flag or {self.sub_name} required!")
         for sub in self.subs:
             if positionals[0] == sub.name:
                 return positionals
@@ -157,7 +161,7 @@ class SuperParser:
             if positionals[0] in sub.aliases:
                 positionals[0] = sub.name
                 return positionals
-        raise SuperParsingError(f"Unknown {self.sub_name} {positionals[0]!r}!")
+        raise SuperParserError(f"Unknown {self.sub_name} {positionals[0]!r}!")
 
     def subs_help(self: Self, /) -> str:
         ans: str
